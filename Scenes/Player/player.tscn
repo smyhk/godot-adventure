@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cx30401f0aodx"]
+
+[ext_resource type="Script" uid="uid://bljr4h25o1wdj" path="res://Scenes/Player/player.gd" id="1_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://beu76fk7pt6h5" path="res://Assets/Actor/Characters/NinjaRed2/SeparateAnim/Item.png" id="2_xpcdj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fc23s"]
+radius = 6.0
+height = 16.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1865311757]
+script = ExtResource("1_a3d8c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=376411641]
+texture = ExtResource("2_xpcdj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528927755]
+shape = SubResource("CapsuleShape2D_fc23s")
