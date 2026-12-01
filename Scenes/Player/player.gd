@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var move_speed: float = 100
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,8 +10,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("move_left"):
-		print("pressing left")
+	var move_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	if Input.is_action_pressed("move_right"):
-		print("pressing right")
+	velocity = move_vector * move_speed
+	
+	move_and_slide()
