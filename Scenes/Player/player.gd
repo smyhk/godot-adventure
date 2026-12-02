@@ -14,4 +14,19 @@ func _process(delta: float) -> void:
 	
 	velocity = move_vector * move_speed
 	
+	if velocity.x < 0.0:
+		$AnimatedSprite2D.play("move_left")
+	
+	elif velocity.x > 0.0:
+		$AnimatedSprite2D.play("move_right")
+	
+	elif velocity.y < 0.0:
+		$AnimatedSprite2D.play("move_up")
+	
+	elif velocity.y > 0.0:
+		$AnimatedSprite2D.play("move_down")
+		
+	else: 
+		$AnimatedSprite2D.stop()
+		
 	move_and_slide()
