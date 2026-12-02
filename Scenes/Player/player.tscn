@@ -152,5 +152,4 @@ sprite_frames = SubResource("SpriteFrames_fc23s")
 animation = &"move_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528927755]
-visible = false
 shape = SubResource("CapsuleShape2D_fc23s")
