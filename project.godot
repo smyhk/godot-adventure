@@ -22,7 +22,6 @@ SceneManager="*uid://crt15nnxnvfr2"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [file_customization]
 

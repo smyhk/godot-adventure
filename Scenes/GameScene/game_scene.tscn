@@ -814,10 +814,6 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
-position = Vector2(11, -36)
-
-[node name="Camera2D" type="Camera2D" parent="ObstacleLayer/Player" unique_id=1483068883]
-zoom = Vector2(5, 5)
 
 [node name="SceneEntrance" parent="." unique_id=1485659890 instance=ExtResource("5_oi8ly")]
 position = Vector2(281, 83)

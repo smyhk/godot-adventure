@@ -154,3 +154,6 @@ animation = &"move_down"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528927755]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_fc23s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2128721789]
+zoom = Vector2(5, 5)
