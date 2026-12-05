@@ -1,11 +1,11 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 @export var move_speed: float = 100
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	position = SceneManager.player_spawn_position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

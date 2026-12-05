@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dq7a0l8pfij3x"]
+
+[ext_resource type="PackedScene" uid="uid://cx30401f0aodx" path="res://Scenes/Player/player.tscn" id="1_okyhq"]
+[ext_resource type="PackedScene" uid="uid://bok8xt783xx85" path="res://Scenes/SceneEntrance/scene_entrance.tscn" id="2_sx8ki"]
+
+[node name="DungeonScene" type="Node2D" unique_id=288293174]
+
+[node name="Player" parent="." unique_id=1865311757 instance=ExtResource("1_okyhq")]
+position = Vector2(22, 44)
+
+[node name="SceneEntrance" parent="." unique_id=1485659890 instance=ExtResource("2_sx8ki")]
+position = Vector2(45, 45)
+next_scene = "res://Scenes/GameScene/game_scene.tscn"
+player_spawn_position = Vector2(280, 100)
