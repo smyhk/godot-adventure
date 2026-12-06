@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://xlim4p5m5cq2"]
+
+[ext_resource type="Texture2D" uid="uid://c5d3vhyogjl7k" path="res://Assets/Backgrounds/Tilesets/TilesetDungeon.png" id="1_83tkd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc23s"]
+atlas = ExtResource("1_83tkd")
+region = Rect2(128, 48, 16, 16)
+
+[node name="Block" type="RigidBody2D" unique_id=1002529110 groups=["pushables"]]
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=900319751]
+shape = SubResource("RectangleShape2D_fc23s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1361161688]
+texture = SubResource("AtlasTexture_fc23s")

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cwg1wp41m0doe" path="res://Assets/Backgrounds/Tilesets/TilesetNature.png" id="2_04h35"]
 [ext_resource type="Texture2D" uid="uid://s64so68lj0jo" path="res://Assets/Backgrounds/Tilesets/TilesetFloor.png" id="2_l6yvh"]
 [ext_resource type="Texture2D" uid="uid://vxvh1tthh5mm" path="res://Assets/Backgrounds/Tilesets/TilesetReliefDetail.png" id="3_oi8ly"]
+[ext_resource type="PackedScene" uid="uid://xlim4p5m5cq2" path="res://Scenes/Block/block.tscn" id="5_12ovb"]
 [ext_resource type="PackedScene" uid="uid://bok8xt783xx85" path="res://Scenes/SceneEntrance/scene_entrance.tscn" id="5_oi8ly"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
@@ -814,6 +815,9 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
+
+[node name="Block" parent="ObstacleLayer" unique_id=1002529110 instance=ExtResource("5_12ovb")]
+position = Vector2(-14, 23)
 
 [node name="SceneEntrance" parent="." unique_id=1485659890 instance=ExtResource("5_oi8ly")]
 position = Vector2(281, 83)

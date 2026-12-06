@@ -30,6 +30,11 @@ folder_colors={
 "res://Scenes/": "blue"
 }
 
+[global_group]
+
+wall="A wall TileMapLayer"
+pushables="Pushable RigidBody blocks"
+
 [input]
 
 move_left={

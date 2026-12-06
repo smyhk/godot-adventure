@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody2D
 
-@export var move_speed: float = 100
+@export var move_speed: float = 100.0
+@export var push_strength: float = 10.0
 
 
 # Called when the node enters the scene tree for the first time.
@@ -28,5 +29,15 @@ func _process(delta: float) -> void:
 		
 	else: 
 		$AnimatedSprite2D.stop()
+	
+	# Get last collision
+	var collision: KinematicCollision2D = get_last_slide_collision()
+	if collision:
+		var collider_node := collision.get_collider()
+		# Check if it's the block
+		if collider_node.is_in_group("pushables"):
+			# Push the object if it's the block
+			var collision_normal: Vector2 = collision.get_normal() 
+			collider_node.apply_central_force(-collision_normal * push_strength)
 		
 	move_and_slide()
