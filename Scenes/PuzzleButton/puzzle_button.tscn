@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://07vf4h56mcqp" path="res://Scenes/PuzzleButton/puzzle_button.gd" id="1_dls00"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
-size = Vector2(16, 16)
+size = Vector2(14, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dls00"]
 atlas = ExtResource("1_4jafl")

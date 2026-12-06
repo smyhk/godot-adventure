@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ch404u736h3te"]
+
+[ext_resource type="PackedScene" uid="uid://xlim4p5m5cq2" path="res://Scenes/Block/block.tscn" id="1_4tccs"]
+
+[node name="Block" unique_id=1002529110 instance=ExtResource("1_4tccs")]

@@ -6,7 +6,8 @@ class_name Player extends CharacterBody2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position = SceneManager.player_spawn_position
+	if SceneManager.player_spawn_position != Vector2.ZERO:
+		position = SceneManager.player_spawn_position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
