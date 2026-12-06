@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://xlim4p5m5cq2" path="res://Scenes/Block/block.tscn" id="5_12ovb"]
 [ext_resource type="PackedScene" uid="uid://bxnrisb71xftw" path="res://Scenes/PuzzleButton/puzzle_button.tscn" id="5_ohrk8"]
 [ext_resource type="PackedScene" uid="uid://bok8xt783xx85" path="res://Scenes/SceneEntrance/scene_entrance.tscn" id="5_oi8ly"]
+[ext_resource type="PackedScene" uid="uid://bwoxj3ywa1vh2" path="res://Scenes/LockedDoor/locked_door.tscn" id="6_elpgg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
 texture = ExtResource("2_l6yvh")
@@ -811,7 +812,7 @@ tile_map_data = PackedByteArray("AAD1/woAAAAMAAcAAAD2/woAAAAUAAgAAAD2/wkAAAALAAc
 tile_set = SubResource("TileSet_fc23s")
 
 [node name="PuzzleButton" parent="." unique_id=542993455 instance=ExtResource("5_ohrk8")]
-position = Vector2(18, 23)
+position = Vector2(314, 117)
 
 [node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1694389135]
 y_sort_enabled = true
@@ -819,10 +820,17 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
+position = Vector2(281, 141)
+
+[node name="LockedDoor" parent="." unique_id=1972939289 instance=ExtResource("6_elpgg")]
+position = Vector2(281, 84)
 
 [node name="SceneEntrance" parent="." unique_id=1485659890 instance=ExtResource("5_oi8ly")]
 position = Vector2(281, 83)
 next_scene = "res://Scenes/DungeonScene/dungeon_scene.tscn"
 
 [node name="Block" parent="." unique_id=1002529110 instance=ExtResource("5_12ovb")]
-position = Vector2(-14, 23)
+position = Vector2(314, 143)
+
+[connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
+[connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]

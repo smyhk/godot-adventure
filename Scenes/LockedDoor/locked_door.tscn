@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bwoxj3ywa1vh2"]
+
+[ext_resource type="Texture2D" uid="uid://vxvh1tthh5mm" path="res://Assets/Backgrounds/Tilesets/TilesetReliefDetail.png" id="1_4lb4f"]
+[ext_resource type="Script" uid="uid://1ils8mfp0lcv" path="res://Scenes/LockedDoor/locked_door.gd" id="1_aukdc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc23s"]
+atlas = ExtResource("1_4lb4f")
+region = Rect2(32, 0, 16, 15)
+
+[node name="LockedDoor" type="StaticBody2D" unique_id=1972939289]
+script = ExtResource("1_aukdc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1462375683]
+shape = SubResource("RectangleShape2D_fc23s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=627917730]
+texture = SubResource("AtlasTexture_fc23s")
