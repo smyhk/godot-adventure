@@ -1,5 +1,18 @@
 [gd_scene format=3 uid="uid://ch404u736h3te"]
 
 [ext_resource type="PackedScene" uid="uid://xlim4p5m5cq2" path="res://Scenes/Block/block.tscn" id="1_4tccs"]
+[ext_resource type="Texture2D" uid="uid://c5d3vhyogjl7k" path="res://Assets/Backgrounds/Tilesets/TilesetDungeon.png" id="2_8ron8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8ron8"]
+bounce = 0.05
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k54aw"]
+atlas = ExtResource("2_8ron8")
+region = Rect2(0, 32, 16, 16)
 
 [node name="Block" unique_id=1002529110 instance=ExtResource("1_4tccs")]
+physics_material_override = SubResource("PhysicsMaterial_8ron8")
+linear_damp = 0.2
+
+[node name="Sprite2D" parent="." index="1" unique_id=1361161688]
+texture = SubResource("AtlasTexture_k54aw")

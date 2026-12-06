@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://c5d3vhyogjl7k" path="res://Assets/Backgrounds/Tilesets/TilesetDungeon.png" id="1_83tkd"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5yqkf"]
+bounce = 0.8
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
 size = Vector2(15, 15)
 
@@ -10,6 +13,7 @@ atlas = ExtResource("1_83tkd")
 region = Rect2(128, 48, 16, 16)
 
 [node name="Block" type="RigidBody2D" unique_id=1002529110 groups=["pushables"]]
+physics_material_override = SubResource("PhysicsMaterial_5yqkf")
 gravity_scale = 0.0
 lock_rotation = true
 linear_damp = 15.0
