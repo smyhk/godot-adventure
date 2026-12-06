@@ -6,6 +6,7 @@
 size = Vector2(15, 11)
 
 [node name="SceneEntrance" type="Area2D" unique_id=1485659890]
+collision_mask = 2
 script = ExtResource("1_6rkgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1388635115]

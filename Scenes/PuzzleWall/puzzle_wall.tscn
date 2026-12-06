@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b8kqq56tooswg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5o8p"]
+
+[node name="PuzzleWall" type="StaticBody2D" unique_id=1313871349]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141389242]
+shape = SubResource("RectangleShape2D_r5o8p")
+debug_color = Color(0.9438, 0.21881887, 0.25192428, 0.41960785)

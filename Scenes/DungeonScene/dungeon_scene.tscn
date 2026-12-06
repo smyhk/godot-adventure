@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://xlim4p5m5cq2" path="res://Scenes/Block/block.tscn" id="7_8ho00"]
 [ext_resource type="PackedScene" uid="uid://ch404u736h3te" path="res://Scenes/Block/ice_block.tscn" id="8_odg1s"]
 [ext_resource type="PackedScene" uid="uid://hskkle1qe68d" path="res://Scenes/PuzzleButton/single_use_puzzle_button.tscn" id="9_n5fck"]
+[ext_resource type="PackedScene" uid="uid://b8kqq56tooswg" path="res://Scenes/PuzzleWall/puzzle_wall.tscn" id="10_u35dq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_102mq"]
 texture = ExtResource("4_6f4q3")
@@ -1142,6 +1143,12 @@ position = Vector2(-136, -24)
 
 [node name="Block3" parent="." unique_id=1718587282 instance=ExtResource("8_odg1s")]
 position = Vector2(108, -8)
+
+[node name="PuzzleWall" parent="." unique_id=1313871349 instance=ExtResource("10_u35dq")]
+position = Vector2(-88, -8)
+
+[node name="PuzzleWall2" parent="." unique_id=1477762340 instance=ExtResource("10_u35dq")]
+position = Vector2(85, -8)
 
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]
