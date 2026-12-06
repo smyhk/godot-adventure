@@ -12,6 +12,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	move_player()
+	
+	push_blocks()
+	
+	move_and_slide()
+
+
+func move_player() -> void:
 	var move_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	velocity = move_vector * move_speed
@@ -30,7 +38,9 @@ func _physics_process(_delta: float) -> void:
 		
 	else: 
 		$AnimatedSprite2D.stop()
-	
+
+
+func push_blocks() -> void:
 	# Get last collision
 	var collision: KinematicCollision2D = get_last_slide_collision()
 	if collision:
@@ -40,5 +50,3 @@ func _physics_process(_delta: float) -> void:
 			# Push the object if it's the block
 			var collision_normal: Vector2 = collision.get_normal() 
 			collider_node.apply_central_force(-collision_normal * push_strength)
-		
-	move_and_slide()
