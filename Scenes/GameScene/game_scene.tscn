@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bxnrisb71xftw" path="res://Scenes/PuzzleButton/puzzle_button.tscn" id="5_ohrk8"]
 [ext_resource type="PackedScene" uid="uid://bok8xt783xx85" path="res://Scenes/SceneEntrance/scene_entrance.tscn" id="5_oi8ly"]
 [ext_resource type="PackedScene" uid="uid://bwoxj3ywa1vh2" path="res://Scenes/LockedDoor/locked_door.tscn" id="6_elpgg"]
+[ext_resource type="PackedScene" uid="uid://g7ixwp3dbs6k" path="res://Scenes/NPC/npc.tscn" id="7_g3lhp"]
 [ext_resource type="PackedScene" uid="uid://b8kqq56tooswg" path="res://Scenes/PuzzleWall/puzzle_wall.tscn" id="9_nr542"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
@@ -831,6 +832,9 @@ tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
 position = Vector2(239, 197)
+
+[node name="NPC" parent="ObstacleLayer" unique_id=1616016392 instance=ExtResource("7_g3lhp")]
+position = Vector2(202, 197)
 
 [node name="LockedDoor" parent="." unique_id=1972939289 instance=ExtResource("6_elpgg")]
 position = Vector2(280, 84)

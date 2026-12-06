@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://g7ixwp3dbs6k"]
+
+[ext_resource type="Texture2D" uid="uid://0fyjt82t5so4" path="res://Assets/Actor/Characters/NinjaBlue2/SpriteSheet.png" id="1_3am0f"]
+[ext_resource type="Script" uid="uid://didlp8rborap2" path="res://Scenes/NPC/npc.gd" id="1_bjna2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5o8p"]
+atlas = ExtResource("1_3am0f")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q41ug"]
+size = Vector2(12, 12)
+
+[node name="NPC" type="StaticBody2D" unique_id=1616016392]
+script = ExtResource("1_bjna2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1440246687]
+texture = SubResource("AtlasTexture_r5o8p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963328769]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_q41ug")
+debug_color = Color(0.6984, 0.72, 0.07200002, 0.41960785)
