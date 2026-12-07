@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://0fyjt82t5so4" path="res://Assets/Actor/Characters/NinjaBlue2/SpriteSheet.png" id="1_3am0f"]
 [ext_resource type="Script" uid="uid://didlp8rborap2" path="res://Scenes/NPC/npc.gd" id="1_bjna2"]
+[ext_resource type="Texture2D" uid="uid://bmg3j0jvdxwtw" path="res://Assets/Ui/Dialog/DialogBoxFaceset.png" id="3_0s07e"]
+[ext_resource type="Texture2D" uid="uid://ckys7yd305tnl" path="res://Assets/Actor/Characters/NinjaBlue2/Faceset.png" id="4_aqj1y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r5o8p"]
 atlas = ExtResource("1_3am0f")
@@ -9,6 +11,10 @@ region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q41ug"]
 size = Vector2(12, 12)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fc23s"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
 
 [node name="NPC" type="StaticBody2D" unique_id=1616016392]
 script = ExtResource("1_bjna2")
@@ -20,3 +26,30 @@ texture = SubResource("AtlasTexture_r5o8p")
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_q41ug")
 debug_color = Color(0.6984, 0.72, 0.07200002, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420800203]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=626507927]
+offset_left = 20.000002
+offset_top = 414.00003
+offset_right = 320.0
+offset_bottom = 472.00003
+scale = Vector2(3.7, 3.7)
+texture = ExtResource("3_0s07e")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect" unique_id=1517039383]
+layout_mode = 0
+offset_left = 5.4054036
+offset_top = 12.972965
+offset_right = 45.405403
+offset_bottom = 52.972965
+texture = ExtResource("4_aqj1y")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1789436022]
+offset_left = 213.0
+offset_top = 474.0
+offset_right = 504.0
+offset_bottom = 541.0
+text = "Hello, world!"
+label_settings = SubResource("LabelSettings_fc23s")
