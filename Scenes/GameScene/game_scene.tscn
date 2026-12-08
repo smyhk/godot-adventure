@@ -822,7 +822,7 @@ tile_set = SubResource("TileSet_fc23s")
 [node name="PuzzleButton" parent="." unique_id=542993455 instance=ExtResource("5_ohrk8")]
 position = Vector2(321, 152)
 
-[node name="Block" parent="." unique_id=1002529110 instance=ExtResource("5_12ovb")]
+[node name="Block" parent="." unique_id=1002529110 groups=["pushable"] instance=ExtResource("5_12ovb")]
 position = Vector2(276, 151)
 
 [node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1694389135]

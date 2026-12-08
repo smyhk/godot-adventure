@@ -26,15 +26,19 @@ func move_player() -> void:
 	
 	if velocity.x < 0.0:
 		$AnimatedSprite2D.play("move_left")
+		$InteractArea2D.position = Vector2(-5, 2)
 	
 	elif velocity.x > 0.0:
 		$AnimatedSprite2D.play("move_right")
+		$InteractArea2D.position = Vector2(5, 2)
 	
 	elif velocity.y < 0.0:
 		$AnimatedSprite2D.play("move_up")
+		$InteractArea2D.position = Vector2(0, -4)
 	
 	elif velocity.y > 0.0:
 		$AnimatedSprite2D.play("move_down")
+		$InteractArea2D.position = Vector2(0, 8)
 		
 	else: 
 		$AnimatedSprite2D.stop()
@@ -46,7 +50,17 @@ func push_blocks() -> void:
 	if collision:
 		var collider_node := collision.get_collider()
 		# Check if it's the block
-		if collider_node.is_in_group("pushables"):
+		if collider_node.is_in_group("pushable"):
 			# Push the object if it's the block
 			var collision_normal: Vector2 = collision.get_normal() 
 			collider_node.apply_central_force(-collision_normal * push_strength)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("interactable"):
+		body.can_interact = true
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.is_in_group("interactable"):
+		body.can_interact = false

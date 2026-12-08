@@ -33,7 +33,8 @@ folder_colors={
 [global_group]
 
 wall="A wall TileMapLayer"
-pushables="Pushable RigidBody blocks"
+interactable="Objects interactable with the player"
+pushable="Pushable RigidBody blocks"
 
 [input]
 

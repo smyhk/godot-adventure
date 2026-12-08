@@ -16,7 +16,7 @@ size = Vector2(12, 12)
 font_size = 48
 font_color = Color(0, 0, 0, 1)
 
-[node name="NPC" type="StaticBody2D" unique_id=1616016392]
+[node name="NPC" type="StaticBody2D" unique_id=1616016392 groups=["interactable"]]
 script = ExtResource("1_bjna2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1440246687]
@@ -38,7 +38,7 @@ offset_bottom = 472.00003
 scale = Vector2(3.7, 3.7)
 texture = ExtResource("3_0s07e")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect" unique_id=1517039383]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect" unique_id=1517039383 groups=["interactable"]]
 layout_mode = 0
 offset_left = 5.4054036
 offset_top = 12.972965

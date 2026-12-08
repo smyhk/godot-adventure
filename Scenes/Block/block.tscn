@@ -5,14 +5,14 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5yqkf"]
 bounce = 0.8
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
-size = Vector2(15, 15)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_fc23s"]
 atlas = ExtResource("1_83tkd")
 region = Rect2(128, 48, 16, 16)
 
-[node name="Block" type="RigidBody2D" unique_id=1002529110 groups=["pushables"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
+size = Vector2(14, 13)
+
+[node name="Block" type="RigidBody2D" unique_id=1002529110 groups=["pushable"]]
 collision_layer = 4
 collision_mask = 15
 physics_material_override = SubResource("PhysicsMaterial_5yqkf")
@@ -20,8 +20,9 @@ gravity_scale = 0.0
 lock_rotation = true
 linear_damp = 15.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=900319751]
-shape = SubResource("RectangleShape2D_fc23s")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1361161688]
 texture = SubResource("AtlasTexture_fc23s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=900319751]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_fc23s")
