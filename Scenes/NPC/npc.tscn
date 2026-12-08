@@ -16,6 +16,9 @@ size = Vector2(12, 12)
 font_size = 48
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_r5o8p"]
+font_size = 28
+
 [node name="NPC" type="StaticBody2D" unique_id=1616016392 groups=["interactable"]]
 script = ExtResource("1_bjna2")
 
@@ -30,7 +33,7 @@ debug_color = Color(0.6984, 0.72, 0.07200002, 0.41960785)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420800203]
 visible = false
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=626507927]
+[node name="DialogueBoxTexture" type="TextureRect" parent="CanvasLayer" unique_id=626507927]
 offset_left = 20.000002
 offset_top = 414.00003
 offset_right = 320.0
@@ -38,7 +41,7 @@ offset_bottom = 472.00003
 scale = Vector2(3.7, 3.7)
 texture = ExtResource("3_0s07e")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect" unique_id=1517039383 groups=["interactable"]]
+[node name="NPCIcon" type="TextureRect" parent="CanvasLayer/DialogueBoxTexture" unique_id=1517039383 groups=["interactable"]]
 layout_mode = 0
 offset_left = 5.4054036
 offset_top = 12.972965
@@ -46,10 +49,21 @@ offset_right = 45.405403
 offset_bottom = 52.972965
 texture = ExtResource("4_aqj1y")
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1789436022]
-offset_left = 213.0
-offset_top = 474.0
-offset_right = 504.0
-offset_bottom = 541.0
+[node name="DialogueLabel" type="Label" parent="CanvasLayer" unique_id=1789436022]
+custom_minimum_size = Vector2(1, 1)
+offset_left = 205.0
+offset_top = 466.0
+offset_right = 1108.0
+offset_bottom = 607.0
 text = "Hello, world!"
 label_settings = SubResource("LabelSettings_fc23s")
+autowrap_mode = 3
+
+[node name="NameLabel" type="Label" parent="CanvasLayer" unique_id=1390605174]
+offset_left = 38.0
+offset_top = 414.0
+offset_right = 275.0
+offset_bottom = 453.0
+text = "Blue Ninja"
+label_settings = SubResource("LabelSettings_r5o8p")
+horizontal_alignment = 1

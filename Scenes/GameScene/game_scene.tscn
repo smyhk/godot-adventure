@@ -9,7 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://bok8xt783xx85" path="res://Scenes/SceneEntrance/scene_entrance.tscn" id="5_oi8ly"]
 [ext_resource type="PackedScene" uid="uid://bwoxj3ywa1vh2" path="res://Scenes/LockedDoor/locked_door.tscn" id="6_elpgg"]
 [ext_resource type="PackedScene" uid="uid://g7ixwp3dbs6k" path="res://Scenes/NPC/npc.tscn" id="7_g3lhp"]
+[ext_resource type="Texture2D" uid="uid://cp2tq0nddvk6i" path="res://Assets/Actor/Characters/NinjaGreen/SpriteSheet.png" id="8_6qy3m"]
+[ext_resource type="Texture2D" uid="uid://j2wfv666xv17" path="res://Assets/Actor/Characters/NinjaGreen/Faceset.png" id="9_njm7v"]
 [ext_resource type="PackedScene" uid="uid://b8kqq56tooswg" path="res://Scenes/PuzzleWall/puzzle_wall.tscn" id="9_nr542"]
+[ext_resource type="Texture2D" uid="uid://cyc5v82b5h458" path="res://Assets/Actor/Characters/NinjaMageOrange/SpriteSheet.png" id="10_bkvnf"]
+[ext_resource type="Texture2D" uid="uid://dfpmkl6eg1sbx" path="res://Assets/Actor/Characters/NinjaMageOrange/Faceset.png" id="11_rpdpv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
 texture = ExtResource("2_l6yvh")
@@ -803,6 +807,14 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_kr7le")
 sources/1 = SubResource("TileSetAtlasSource_12ovb")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkvnf"]
+atlas = ExtResource("8_6qy3m")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dkqd"]
+atlas = ExtResource("10_bkvnf")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nr542"]
 size = Vector2(74, 8)
 
@@ -822,7 +834,7 @@ tile_set = SubResource("TileSet_fc23s")
 [node name="PuzzleButton" parent="." unique_id=542993455 instance=ExtResource("5_ohrk8")]
 position = Vector2(321, 152)
 
-[node name="Block" parent="." unique_id=1002529110 groups=["pushable"] instance=ExtResource("5_12ovb")]
+[node name="Block" parent="." unique_id=1002529110 instance=ExtResource("5_12ovb")]
 position = Vector2(276, 151)
 
 [node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1694389135]
@@ -831,10 +843,39 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
-position = Vector2(239, 197)
+position = Vector2(-137, 88)
 
 [node name="NPC" parent="ObstacleLayer" unique_id=1616016392 instance=ExtResource("7_g3lhp")]
 position = Vector2(202, 197)
+
+[node name="NPC2" parent="ObstacleLayer" unique_id=1803147537 instance=ExtResource("7_g3lhp")]
+position = Vector2(-268, 98)
+
+[node name="Sprite2D" parent="ObstacleLayer/NPC2" index="0" unique_id=1440246687]
+texture = SubResource("AtlasTexture_bkvnf")
+
+[node name="NPCIcon" parent="ObstacleLayer/NPC2/CanvasLayer/DialogueBoxTexture" parent_id_path=PackedInt32Array(1803147537, 626507927) index="0" unique_id=1517039383]
+texture = ExtResource("9_njm7v")
+
+[node name="DialogueLabel" parent="ObstacleLayer/NPC2/CanvasLayer" parent_id_path=PackedInt32Array(1803147537, 1420800203) index="1" unique_id=1789436022]
+text = "Did you know that there is a cave in the east?"
+
+[node name="NameLabel" parent="ObstacleLayer/NPC2/CanvasLayer" parent_id_path=PackedInt32Array(1803147537, 1420800203) index="2" unique_id=1390605174]
+text = "Green Ninja"
+
+[node name="NPC3" parent="ObstacleLayer" unique_id=1028715560 instance=ExtResource("7_g3lhp")]
+
+[node name="Sprite2D" parent="ObstacleLayer/NPC3" index="0" unique_id=1440246687]
+texture = SubResource("AtlasTexture_6dkqd")
+
+[node name="NPCIcon" parent="ObstacleLayer/NPC3/CanvasLayer/DialogueBoxTexture" parent_id_path=PackedInt32Array(1028715560, 626507927) index="0" unique_id=1517039383]
+texture = ExtResource("11_rpdpv")
+
+[node name="DialogueLabel" parent="ObstacleLayer/NPC3/CanvasLayer" parent_id_path=PackedInt32Array(1028715560, 1420800203) index="1" unique_id=1789436022]
+text = "Only through intense study and focus will you become a chosen one."
+
+[node name="NameLabel" parent="ObstacleLayer/NPC3/CanvasLayer" parent_id_path=PackedInt32Array(1028715560, 1420800203) index="2" unique_id=1390605174]
+text = "Orange Ninja Mage"
 
 [node name="LockedDoor" parent="." unique_id=1972939289 instance=ExtResource("6_elpgg")]
 position = Vector2(280, 84)
@@ -870,4 +911,6 @@ debug_color = Color(0.9438, 0.21881887, 0.25192428, 0.41960785)
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]
 
+[editable path="ObstacleLayer/NPC2"]
+[editable path="ObstacleLayer/NPC3"]
 [editable path="PuzzleWall"]
