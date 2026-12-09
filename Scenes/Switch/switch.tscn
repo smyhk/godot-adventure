@@ -44,6 +44,3 @@ shape = SubResource("RectangleShape2D_q41ug")
 sprite_frames = SubResource("SpriteFrames_r5o8p")
 animation = &"activated"
 autoplay = "deactivated"
-
-[connection signal="switch_activated" from="." to="." method="_on_switch_activated"]
-[connection signal="switch_deactivated" from="." to="." method="_on_switch_deactivated"]

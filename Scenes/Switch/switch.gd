@@ -9,18 +9,18 @@ var is_activated : bool = false
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") && can_interact:
 		if is_activated:
-			$AnimatedSprite2D.play("deactivated")
-			switch_deactivated.emit()
-			is_activated = false
+			decativate_switch()
 		else:
-			$AnimatedSprite2D.play("activated")
-			switch_activated.emit()
-			is_activated = true
+			activate_switch()
 
 
-func _on_switch_activated() -> void:
-	print("the switch emitted a signal when activated")
+func activate_switch() -> void:
+	$AnimatedSprite2D.play("activated")
+	switch_activated.emit()
+	is_activated = true
 
 
-func _on_switch_deactivated() -> void:
-	print("the switch emitted a signal when DEactivated")
+func decativate_switch() -> void:
+	$AnimatedSprite2D.play("deactivated")
+	switch_deactivated.emit()
+	is_activated = false
