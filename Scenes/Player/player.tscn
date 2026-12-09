@@ -163,6 +163,10 @@ shape = SubResource("CapsuleShape2D_fc23s")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2128721789]
 zoom = Vector2(5, 5)
+limit_left = -384
+limit_top = -288
+limit_right = 368
+limit_bottom = 288
 
 [node name="InteractArea2D" type="Area2D" parent="." unique_id=450131615]
 position = Vector2(0, 2)
