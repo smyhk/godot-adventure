@@ -1116,6 +1116,7 @@ tile_set = SubResource("TileSet_fc23s")
 
 [node name="TreasureChest3" parent="." unique_id=341798243 instance=ExtResource("14_r5l8u")]
 position = Vector2(0, -124)
+chest_name = "chest3"
 
 [node name="SecretWallLayer" type="TileMapLayer" parent="." unique_id=1333978746]
 tile_map_data = PackedByteArray("AAD+//z/AAADAAYAAAD///z/AAADAAYAAAAAAPz/AAADAAYAAAABAPz/AAADAAYAAAD8//b/AAACAAUAAAD8//f/AAACAAUAAAD8//j/AAACAAUAAAD8//n/AAACAAUAAAD8//r/AAACAAUAAAD9//r/AAACAAUAAAD+//r/AAACAAUAAAD+//v/AAACAAUAAAD///v/AAACAAUAAAAAAPv/AAACAAUAAAABAPv/AAACAAUAAAABAPr/AAACAAUAAAACAPr/AAACAAUAAAADAPr/AAACAAUAAAADAPn/AAACAAUAAAADAPj/AAACAAUAAAADAPf/AAACAAUAAAADAPb/AAACAAUAAAACAPb/AAACAAUAAAABAPb/AAACAAUAAAAAAPb/AAACAAUAAAD///b/AAACAAUAAAD+//b/AAACAAUAAAD9//b/AAACAAUAAAD9//f/AAACAAUAAAD9//j/AAACAAUAAAD9//n/AAACAAUAAAD+//n/AAACAAUAAAD///n/AAACAAUAAAD///r/AAACAAUAAAAAAPr/AAACAAUAAAAAAPn/AAACAAUAAAABAPn/AAACAAUAAAACAPn/AAACAAUAAAACAPj/AAACAAUAAAABAPj/AAACAAUAAAAAAPj/AAACAAUAAAD///j/AAACAAUAAAD+//j/AAACAAUAAAD+//f/AAACAAUAAAD///f/AAACAAUAAAAAAPf/AAACAAUAAAABAPf/AAACAAUAAAACAPf/AAACAAUAAAD8//v/AAACAAUAAAD9//v/AAACAAUAAAACAPv/AAACAAUAAAADAPv/AAACAAUAAAA=")
@@ -1178,10 +1179,12 @@ position = Vector2(20, -32)
 position = Vector2(55, -44)
 
 [node name="TreasureChest" parent="." unique_id=803838470 instance=ExtResource("14_r5l8u")]
-position = Vector2(-184, -199)
+position = Vector2(-33, -9)
+chest_name = "chest1"
 
 [node name="TreasureChest2" parent="." unique_id=1338432143 instance=ExtResource("14_r5l8u")]
-position = Vector2(200, -153)
+position = Vector2(27, -8)
+chest_name = "chest 2"
 
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]

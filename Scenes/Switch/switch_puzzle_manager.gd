@@ -9,7 +9,6 @@ var score: int = 0
 
 func increase_score() -> void:
 	score += 1
-	print("new score: " + str(score))
 	
 	if score >= target_score:
 		puzzle_solved.emit()
@@ -17,7 +16,6 @@ func increase_score() -> void:
 
 func decrease_score() -> void:
 	score -= 1
-	print("new score: " + str(score))
 	
 	if score < target_score:
 		puzzle_failed.emit()
