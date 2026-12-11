@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://hskkle1qe68d" path="res://Scenes/PuzzleButton/single_use_puzzle_button.tscn" id="9_n5fck"]
 [ext_resource type="PackedScene" uid="uid://b8kqq56tooswg" path="res://Scenes/PuzzleWall/puzzle_wall.tscn" id="10_u35dq"]
 [ext_resource type="PackedScene" uid="uid://bhy2faqm2lfh6" path="res://Scenes/Switch/switch.tscn" id="12_g75ix"]
+[ext_resource type="PackedScene" uid="uid://bfbt2uhb4modo" path="res://Scenes/Switch/switch_puzzle_manager.tscn" id="12_x00t5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_102mq"]
 texture = ExtResource("4_6f4q3")
@@ -1140,7 +1141,7 @@ position = Vector2(152, -105)
 position = Vector2(-183, -192)
 
 [node name="Player" parent="." unique_id=1865311757 instance=ExtResource("1_okyhq")]
-position = Vector2(8, -15)
+position = Vector2(-13, 14)
 
 [node name="Block" parent="." unique_id=1002529110 instance=ExtResource("7_8ho00")]
 position = Vector2(-186, -25)
@@ -1157,8 +1158,20 @@ position = Vector2(-88, -8)
 [node name="PuzzleWall2" parent="." unique_id=1477762340 instance=ExtResource("10_u35dq")]
 position = Vector2(85, -8)
 
+[node name="SwitchPuzzleManager" parent="." unique_id=1013862895 instance=ExtResource("12_x00t5")]
+position = Vector2(0, -62)
+
 [node name="Switch" parent="." unique_id=935524998 instance=ExtResource("12_g75ix")]
-position = Vector2(-55, -39)
+position = Vector2(-55, -44)
+
+[node name="Switch2" parent="." unique_id=545017346 instance=ExtResource("12_g75ix")]
+position = Vector2(-23, -32)
+
+[node name="Switch3" parent="." unique_id=887317292 instance=ExtResource("12_g75ix")]
+position = Vector2(20, -32)
+
+[node name="Switch4" parent="." unique_id=354844924 instance=ExtResource("12_g75ix")]
+position = Vector2(55, -44)
 
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]
@@ -1168,5 +1181,13 @@ position = Vector2(-55, -39)
 [connection signal="unpressed" from="PuzzleButton3" to="LockedDoor2" method="_on_puzzle_button_unpressed"]
 [connection signal="pressed" from="SingleUsePuzzleButton" to="LockedDoor3" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="SingleUsePuzzleButton" to="LockedDoor3" method="_on_puzzle_button_unpressed"]
-[connection signal="switch_activated" from="Switch" to="SecretWallLayer" method="disable_secret_wall"]
-[connection signal="switch_deactivated" from="Switch" to="SecretWallLayer" method="enable_secret_wall"]
+[connection signal="puzzle_failed" from="SwitchPuzzleManager" to="SecretWallLayer" method="enable_secret_wall"]
+[connection signal="puzzle_solved" from="SwitchPuzzleManager" to="SecretWallLayer" method="disable_secret_wall"]
+[connection signal="switch_activated" from="Switch" to="SwitchPuzzleManager" method="increase_score"]
+[connection signal="switch_deactivated" from="Switch" to="SwitchPuzzleManager" method="decrease_score"]
+[connection signal="switch_activated" from="Switch2" to="SwitchPuzzleManager" method="decrease_score"]
+[connection signal="switch_deactivated" from="Switch2" to="SwitchPuzzleManager" method="increase_score"]
+[connection signal="switch_activated" from="Switch3" to="SwitchPuzzleManager" method="increase_score"]
+[connection signal="switch_deactivated" from="Switch3" to="SwitchPuzzleManager" method="decrease_score"]
+[connection signal="switch_activated" from="Switch4" to="SwitchPuzzleManager" method="decrease_score"]
+[connection signal="switch_deactivated" from="Switch4" to="SwitchPuzzleManager" method="increase_score"]

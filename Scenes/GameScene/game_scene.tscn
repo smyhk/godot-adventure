@@ -846,7 +846,7 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
-position = Vector2(311, 102)
+position = Vector2(-29, 37)
 
 [node name="NPC" parent="ObstacleLayer" unique_id=1616016392 instance=ExtResource("7_g3lhp")]
 position = Vector2(202, 197)
