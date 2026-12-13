@@ -146,6 +146,9 @@ height = 12.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
 size = Vector2(8, 8)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc23s"]
+radius = 4.1231055
+
 [sub_resource type="LabelSettings" id="LabelSettings_r5o8p"]
 font_size = 48
 
@@ -180,6 +183,15 @@ collision_layer = 2
 shape = SubResource("RectangleShape2D_fc23s")
 debug_color = Color(0.42475444, 0.60330987, 0.07128853, 0.41960785)
 
+[node name="HitBoxArea2D" type="Area2D" parent="." unique_id=936794498]
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxArea2D" unique_id=753290685]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_fc23s")
+debug_color = Color(0.97710794, 0, 0.410343, 0.41960785)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=561686410]
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1405928390]
@@ -207,3 +219,4 @@ texture = ExtResource("3_xpcdj")
 
 [connection signal="body_entered" from="InteractArea2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="InteractArea2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="HitBoxArea2D" to="." method="_on_hit_box_area_2d_body_entered"]

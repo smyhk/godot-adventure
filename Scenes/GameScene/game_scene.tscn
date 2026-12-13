@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cyc5v82b5h458" path="res://Assets/Actor/Characters/NinjaMageOrange/SpriteSheet.png" id="10_bkvnf"]
 [ext_resource type="Texture2D" uid="uid://dfpmkl6eg1sbx" path="res://Assets/Actor/Characters/NinjaMageOrange/Faceset.png" id="11_rpdpv"]
 [ext_resource type="PackedScene" uid="uid://bhy2faqm2lfh6" path="res://Scenes/Switch/switch.tscn" id="12_rpdpv"]
+[ext_resource type="PackedScene" uid="uid://2t88xov470fe" path="res://Scenes/Enemies/slime_enemy.tscn" id="13_jaj74"]
 [ext_resource type="AudioStream" uid="uid://g6vw58pj7nbc" path="res://Assets/Music/11 - Clearing.ogg" id="16_6dkqd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
@@ -847,7 +848,7 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
-position = Vector2(98, 201)
+position = Vector2(-37, 40)
 
 [node name="NPC" parent="ObstacleLayer" unique_id=1616016392 instance=ExtResource("7_g3lhp")]
 position = Vector2(202, 197)
@@ -882,7 +883,10 @@ text = "Only through intense study and focus will you become a chosen one."
 text = "Orange Ninja Mage"
 
 [node name="Switch" parent="ObstacleLayer" unique_id=935524998 instance=ExtResource("12_rpdpv")]
-position = Vector2(144, 195)
+position = Vector2(-5, 52)
+
+[node name="SlimeEnemy" parent="ObstacleLayer" unique_id=1772141782 instance=ExtResource("13_jaj74")]
+position = Vector2(22, 27)
 
 [node name="LockedDoor" parent="." unique_id=1972939289 instance=ExtResource("6_elpgg")]
 position = Vector2(280, 84)

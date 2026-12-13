@@ -59,6 +59,11 @@ func push_blocks() -> void:
 			collider_node.apply_central_force(-collision_normal * push_strength)
 
 
+func die() -> void:
+	SceneManager.player_hp = 3
+	get_tree().call_deferred("reload_current_scene")
+
+
 func update_treasure_label() -> void:
 	var treasure_count: int = SceneManager.opened_chests.size()
 	%TreasureLabel.text = str(treasure_count)
@@ -72,3 +77,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("interactable"):
 		body.can_interact = false
+
+
+func _on_hit_box_area_2d_body_entered(body: Node2D) -> void:
+	if SceneManager.player_hp <= 0:
+		die()
+	else:
+		SceneManager.player_hp -= 1
