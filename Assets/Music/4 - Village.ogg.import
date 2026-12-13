@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cw7f4j8tm4880"
+path="res://.godot/imported/4 - Village.ogg-07b0bba09b6eb1696f1f08fe76ff2196.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/4 - Village.ogg"
+dest_files=["res://.godot/imported/4 - Village.ogg-07b0bba09b6eb1696f1f08fe76ff2196.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

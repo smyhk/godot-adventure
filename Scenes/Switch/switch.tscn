@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5q0yc0hpvcp5" path="res://Scenes/Switch/switch.gd" id="1_c5yrt"]
 [ext_resource type="Texture2D" uid="uid://c5d3vhyogjl7k" path="res://Assets/Backgrounds/Tilesets/TilesetDungeon.png" id="1_g65jv"]
+[ext_resource type="AudioStream" uid="uid://bs5stqk32j180" path="res://Assets/Sounds/Game/Magic1.wav" id="3_sln40"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q41ug"]
 size = Vector2(16, 9)
@@ -44,3 +45,6 @@ shape = SubResource("RectangleShape2D_q41ug")
 sprite_frames = SubResource("SpriteFrames_r5o8p")
 animation = &"activated"
 autoplay = "deactivated"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1413969093]
+stream = ExtResource("3_sln40")

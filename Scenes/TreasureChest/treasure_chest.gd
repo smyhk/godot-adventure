@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 
 func open_chest() -> void:
 	is_open = true
+	$AudioStreamPlayer2D.play()
 	$AnimatedSprite2D.play("open")
 	$Sprite2D.visible = true
 	$Timer.start()

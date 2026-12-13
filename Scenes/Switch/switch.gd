@@ -8,6 +8,7 @@ var is_activated : bool = false
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") && can_interact:
+		$AudioStreamPlayer2D.play()
 		if is_activated:
 			decativate_switch()
 		else:

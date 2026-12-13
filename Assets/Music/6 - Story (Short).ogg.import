@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cf8iqpano24du"
+path="res://.godot/imported/6 - Story (Short).ogg-fe14c4d94e2af3bb3773f7235320a34c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/6 - Story (Short).ogg"
+dest_files=["res://.godot/imported/6 - Story (Short).ogg-fe14c4d94e2af3bb3773f7235320a34c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

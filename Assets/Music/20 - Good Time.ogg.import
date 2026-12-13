@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://hmimpfxon50r"
+path="res://.godot/imported/20 - Good Time.ogg-ca35d0e214c7ce36d01d7c7aec3e900e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/20 - Good Time.ogg"
+dest_files=["res://.godot/imported/20 - Good Time.ogg-ca35d0e214c7ce36d01d7c7aec3e900e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

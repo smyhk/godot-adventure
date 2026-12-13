@@ -7,6 +7,7 @@ var can_interact: bool = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact") && can_interact:
+		$AudioStreamPlayer2D.play()
 		if dialogue_index < dialogue_lines.size():
 			$CanvasLayer.visible = true
 			get_tree().paused = true

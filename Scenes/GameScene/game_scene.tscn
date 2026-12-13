@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cyc5v82b5h458" path="res://Assets/Actor/Characters/NinjaMageOrange/SpriteSheet.png" id="10_bkvnf"]
 [ext_resource type="Texture2D" uid="uid://dfpmkl6eg1sbx" path="res://Assets/Actor/Characters/NinjaMageOrange/Faceset.png" id="11_rpdpv"]
 [ext_resource type="PackedScene" uid="uid://bhy2faqm2lfh6" path="res://Scenes/Switch/switch.tscn" id="12_rpdpv"]
+[ext_resource type="AudioStream" uid="uid://g6vw58pj7nbc" path="res://Assets/Music/11 - Clearing.ogg" id="16_6dkqd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04h35"]
 texture = ExtResource("2_l6yvh")
@@ -846,7 +847,7 @@ tile_map_data = PackedByteArray("AAD0/wIAAAAAAAIAAAD8/wUAAAAAAAIAAAD6/wcAAAAAAAI
 tile_set = SubResource("TileSet_q41ug")
 
 [node name="Player" parent="ObstacleLayer" unique_id=1865311757 instance=ExtResource("1_2p8i2")]
-position = Vector2(-29, 37)
+position = Vector2(98, 201)
 
 [node name="NPC" parent="ObstacleLayer" unique_id=1616016392 instance=ExtResource("7_g3lhp")]
 position = Vector2(202, 197)
@@ -913,6 +914,13 @@ position = Vector2(36, -29.5)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_g3lhp")
 debug_color = Color(0.9438, 0.21881887, 0.25192428, 0.41960785)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1160131924]
+process_mode = 3
+stream = ExtResource("16_6dkqd")
+volume_db = -10.045
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]

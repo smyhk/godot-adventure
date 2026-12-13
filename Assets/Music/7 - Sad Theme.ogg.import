@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ti3btmblp026"
+path="res://.godot/imported/7 - Sad Theme.ogg-0adea3d13ec5b460cd2f4c1e9be4b1a4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/7 - Sad Theme.ogg"
+dest_files=["res://.godot/imported/7 - Sad Theme.ogg-0adea3d13ec5b460cd2f4c1e9be4b1a4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

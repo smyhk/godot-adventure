@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b4q3hbe8y1b43"
+path="res://.godot/imported/21 - Dungeon.ogg-ea16f58fa6cd60847048049c1a74e62e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/21 - Dungeon.ogg"
+dest_files=["res://.godot/imported/21 - Dungeon.ogg-ea16f58fa6cd60847048049c1a74e62e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

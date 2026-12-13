@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dp3frf1jvrpjm"
+path="res://.godot/imported/29 - Lament.ogg-cbec213adb0e4431f7024d1b6cb39e4c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/29 - Lament.ogg"
+dest_files=["res://.godot/imported/29 - Lament.ogg-cbec213adb0e4431f7024d1b6cb39e4c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

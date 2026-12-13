@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bhy2faqm2lfh6" path="res://Scenes/Switch/switch.tscn" id="12_g75ix"]
 [ext_resource type="PackedScene" uid="uid://bfbt2uhb4modo" path="res://Scenes/Switch/switch_puzzle_manager.tscn" id="12_x00t5"]
 [ext_resource type="PackedScene" uid="uid://cex2tbl7di5k1" path="res://Scenes/TreasureChest/treasure_chest.tscn" id="14_r5l8u"]
+[ext_resource type="AudioStream" uid="uid://b4q3hbe8y1b43" path="res://Assets/Music/21 - Dungeon.ogg" id="15_mv4ck"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_102mq"]
 texture = ExtResource("4_6f4q3")
@@ -1185,6 +1186,13 @@ chest_name = "chest1"
 [node name="TreasureChest2" parent="." unique_id=1338432143 instance=ExtResource("14_r5l8u")]
 position = Vector2(27, -8)
 chest_name = "chest 2"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=62798325]
+process_mode = 3
+stream = ExtResource("15_mv4ck")
+volume_db = -6.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_pressed"]
 [connection signal="unpressed" from="PuzzleButton" to="LockedDoor" method="_on_puzzle_button_unpressed"]

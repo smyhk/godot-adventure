@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dnrraglfuqy2j"
+path="res://.godot/imported/31 - Sunny.ogg-a3e17b308fba25616850e6361dd35c91.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/31 - Sunny.ogg"
+dest_files=["res://.godot/imported/31 - Sunny.ogg-a3e17b308fba25616850e6361dd35c91.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

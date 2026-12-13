@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dvjqmd5hfc57l"
+path="res://.godot/imported/15 - Credit Theme.ogg-eb4e8b416bd7aef1a37e2feb4451c042.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/15 - Credit Theme.ogg"
+dest_files=["res://.godot/imported/15 - Credit Theme.ogg-eb4e8b416bd7aef1a37e2feb4451c042.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
