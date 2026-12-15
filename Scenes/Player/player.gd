@@ -21,6 +21,9 @@ func _physics_process(_delta: float) -> void:
 	
 	update_treasure_label()
 	
+	if Input.is_action_just_pressed("interact"):
+		attack()
+	
 	move_and_slide()
 
 
@@ -83,6 +86,12 @@ func update_hp_bar() -> void:
 			hp_bar.play("0_hp")
 
 
+func attack() -> void:
+	$Sword.visible = true
+	%SwordArea2D.monitoring = true
+	$AttackDurationTimer.start()
+
+
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("interactable"):
 		body.can_interact = true
@@ -99,3 +108,12 @@ func _on_hit_box_area_2d_body_entered(_body: Node2D) -> void:
 	else:
 		SceneManager.player_hp -= 1
 		update_hp_bar()
+
+
+func _on_sword_area_2d_body_entered(body: Node2D) -> void:
+	body.queue_free()
+
+
+func _on_attack_duration_timer_timeout() -> void:
+	$Sword.visible = false
+	%SwordArea2D.monitoring = false
