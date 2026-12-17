@@ -284,6 +284,34 @@ tracks/1/keys = {
 "values": [Vector2(-3, -8)]
 }
 
+[sub_resource type="Animation" id="Animation_jlvik"]
+resource_name = "attack_right"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.08726646, 3.0543263]
+}
+
 [sub_resource type="Animation" id="Animation_dd0ac"]
 resource_name = "attack_up"
 length = 0.19999999999999998
@@ -315,21 +343,21 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0u5uq"]
 _data = {
 &"RESET": SubResource("Animation_0u5uq"),
+&"attack_right": SubResource("Animation_jlvik"),
 &"attack_up": SubResource("Animation_dd0ac")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1865311757 node_paths=PackedStringArray("animated_sprite_2d")]
+[node name="Player" type="CharacterBody2D" unique_id=1865311757]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_a3d8c")
 move_speed = 60.0
 push_strength = 300.0
-animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1816619100]
 sprite_frames = SubResource("SpriteFrames_fc23s")
-animation = &"attack_up"
+animation = &"attack_right"
 autoplay = "move_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528927755]

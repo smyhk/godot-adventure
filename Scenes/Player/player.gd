@@ -4,7 +4,8 @@ var is_attacking: bool = false
 @export var move_speed: float = 100.0
 @export var push_strength: float = 10.0
 @onready var hp_bar: AnimatedSprite2D = %HPBar
-@export var animated_sprite_2d: AnimatedSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 # Called when the node enters the scene tree for the first time.
@@ -102,8 +103,10 @@ func attack() -> void:
 			animated_sprite_2d.play("attack_left")
 		"move_right":
 			animated_sprite_2d.play("attack_right")
+			animation_player.play("attack_right")
 		"move_up":
 			animated_sprite_2d.play("attack_up")
+			animation_player.play("attack_up")
 		"move_down":
 			animated_sprite_2d.play("attack_down")
 
