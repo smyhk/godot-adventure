@@ -1,8 +1,10 @@
 class_name Player extends CharacterBody2D
 
+var is_attacking: bool = false
 @export var move_speed: float = 100.0
 @export var push_strength: float = 10.0
 @onready var hp_bar: AnimatedSprite2D = %HPBar
+@export var animated_sprite_2d: AnimatedSprite2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,7 +17,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	move_player()
+	if !is_attacking:
+		move_player()
 	
 	push_blocks()
 	
@@ -33,23 +36,23 @@ func move_player() -> void:
 	velocity = move_vector * move_speed
 	
 	if velocity.x < 0.0:
-		$AnimatedSprite2D.play("move_left")
+		animated_sprite_2d.play("move_left")
 		$InteractArea2D.position = Vector2(-5, 2)
 	
 	elif velocity.x > 0.0:
-		$AnimatedSprite2D.play("move_right")
+		animated_sprite_2d.play("move_right")
 		$InteractArea2D.position = Vector2(5, 2)
 	
 	elif velocity.y < 0.0:
-		$AnimatedSprite2D.play("move_up")
+		animated_sprite_2d.play("move_up")
 		$InteractArea2D.position = Vector2(0, -4)
 	
 	elif velocity.y > 0.0:
-		$AnimatedSprite2D.play("move_down")
+		animated_sprite_2d.play("move_down")
 		$InteractArea2D.position = Vector2(0, 8)
 		
 	else: 
-		$AnimatedSprite2D.stop()
+		animated_sprite_2d.stop()
 
 
 func push_blocks() -> void:
@@ -90,6 +93,19 @@ func attack() -> void:
 	$Sword.visible = true
 	%SwordArea2D.monitoring = true
 	$AttackDurationTimer.start()
+	is_attacking = true
+	velocity = Vector2.ZERO
+	
+	var player_animation: String = animated_sprite_2d.animation
+	match player_animation:
+		"move_left":
+			animated_sprite_2d.play("attack_left")
+		"move_right":
+			animated_sprite_2d.play("attack_right")
+		"move_up":
+			animated_sprite_2d.play("attack_up")
+		"move_down":
+			animated_sprite_2d.play("attack_down")
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -117,3 +133,15 @@ func _on_sword_area_2d_body_entered(body: Node2D) -> void:
 func _on_attack_duration_timer_timeout() -> void:
 	$Sword.visible = false
 	%SwordArea2D.monitoring = false
+	is_attacking = false
+	
+	var player_animation: String = animated_sprite_2d.animation
+	match player_animation:
+		"attack_left":
+			animated_sprite_2d.play("move_left")
+		"attack_right":
+			animated_sprite_2d.play("move_right")
+		"attack_up":
+			animated_sprite_2d.play("move_up")
+		"attack_down":
+			animated_sprite_2d.play("move_down")
