@@ -421,6 +421,7 @@ sprite_frames = SubResource("SpriteFrames_r5o8p")
 animation = &"0_hp"
 
 [node name="Sword" type="Sprite2D" parent="." unique_id=1470811969]
+visible = false
 position = Vector2(-3, -8)
 texture = ExtResource("5_htcer")
 offset = Vector2(0, -5)
