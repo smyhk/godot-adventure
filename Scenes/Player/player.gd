@@ -2,10 +2,11 @@ class_name Player extends CharacterBody2D
 
 var is_attacking: bool = false
 @export var move_speed: float = 100.0
+@export var acceleration: float = 10.0
 @export var push_strength: float = 10.0
 @onready var hp_bar: AnimatedSprite2D = %HPBar
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,7 +35,8 @@ func _physics_process(_delta: float) -> void:
 func move_player() -> void:
 	var move_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	velocity = move_vector * move_speed
+	# velocity = move_vector * move_speed
+	velocity = velocity.move_toward(move_vector * move_speed, acceleration)
 	
 	if velocity.x < 0.0:
 		animated_sprite_2d.play("move_left")
@@ -123,16 +125,29 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		body.can_interact = false
 
 
-func _on_hit_box_area_2d_body_entered(_body: Node2D) -> void:
+func _on_hit_box_area_2d_body_entered(body: Node2D) -> void:
 	if SceneManager.player_hp <= 0:
 		die()
 	else:
 		SceneManager.player_hp -= 1
 		update_hp_bar()
+	
+	var distance_to_player: Vector2 = global_position - body.global_position
+	var knockback_direction: Vector2 = distance_to_player.normalized()
+	var knockback_strength: float = 200.0
+	velocity += knockback_direction * knockback_strength
 
 
 func _on_sword_area_2d_body_entered(body: Node2D) -> void:
-	body.queue_free()
+	var distance_to_enemy: Vector2 = body.global_position - global_position
+	var knockback_direction: Vector2 = distance_to_enemy.normalized()
+	
+	var knockback_strength: float = 150.0
+	body.velocity += knockback_direction * knockback_strength
+	
+	body.hit_points -= 1
+	if body.hit_points <= 0:
+		body.queue_free()
 
 
 func _on_attack_duration_timer_timeout() -> void:

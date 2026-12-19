@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
 var target: Node2D
+var hit_points: int = 2
 @export var speed: float = 30.0
+@export var acceleration: float = 5.0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
@@ -19,8 +21,7 @@ func chase_target() -> void:
 		distance_to_player = target.global_position - global_position
 		
 		var direction_normalized = distance_to_player.normalized()
-		
-		velocity = direction_normalized * speed
+		velocity = velocity.move_toward(direction_normalized * speed, acceleration)
 
 
 func animate_enemy() -> void:
@@ -39,4 +40,3 @@ func animate_enemy() -> void:
 func _on_player_detect_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:
 		target = body
-		pass
