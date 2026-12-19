@@ -19,6 +19,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	if SceneManager.player_hp <= 0:
+		return
+
 	if !is_attacking:
 		move_player()
 	
@@ -71,6 +74,14 @@ func push_blocks() -> void:
 
 
 func die() -> void:
+	print(" i'm dead bitch!")
+	animated_sprite_2d.play("death")
+	
+	if $DeathTimer.is_stopped():
+		$DeathTimer.start()
+
+
+func _on_death_timer_timeout() -> void:
 	SceneManager.player_hp = 3
 	get_tree().call_deferred("reload_current_scene")
 
@@ -93,6 +104,9 @@ func update_hp_bar() -> void:
 
 
 func attack() -> void:
+	if not $AttackDurationTimer.is_stopped():
+		return
+
 	$Sword.visible = true
 	%SwordArea2D.monitoring = true
 	$AttackDurationTimer.start()
@@ -126,11 +140,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 
 func _on_hit_box_area_2d_body_entered(body: Node2D) -> void:
-	if SceneManager.player_hp <= 0:
-		die()
-	else:
+	if SceneManager.player_hp > 0:
 		SceneManager.player_hp -= 1
 		update_hp_bar()
+	
+	if SceneManager.player_hp <= 0:
+		die()
 	
 	var distance_to_player: Vector2 = global_position - body.global_position
 	var knockback_direction: Vector2 = distance_to_player.normalized()

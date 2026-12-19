@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bljr4h25o1wdj" path="res://Scenes/Player/player.gd" id="1_a3d8c"]
 [ext_resource type="Texture2D" uid="uid://d4ftfo6xjmrel" path="res://Assets/Actor/Characters/NinjaRed2/SeparateAnim/Walk.png" id="2_a3d8c"]
 [ext_resource type="Texture2D" uid="uid://bp653pk3bvqmy" path="res://Assets/Actor/Characters/NinjaRed2/SeparateAnim/Attack.png" id="2_dd0ac"]
+[ext_resource type="Texture2D" uid="uid://cpce6fkwtbamc" path="res://Assets/Actor/Characters/NinjaRed2/SpriteSheet.png" id="3_0u5uq"]
 [ext_resource type="Texture2D" uid="uid://dcidaarnvkk5b" path="res://Assets/Items/Scroll/ScrollEmpty.png" id="3_xpcdj"]
 [ext_resource type="Texture2D" uid="uid://cbll04mhxmdxl" path="res://Assets/Ui/LifeReceptacle/heart_2.png" id="4_mtuoh"]
 [ext_resource type="Texture2D" uid="uid://d1ed4tpoo65y7" path="res://Assets/Items/Weapons/BigSword/Sprite.png" id="5_htcer"]
@@ -22,6 +23,10 @@ region = Rect2(48, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_qr1w5"]
 atlas = ExtResource("2_dd0ac")
 region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ythyg"]
+atlas = ExtResource("3_0u5uq")
+region = Rect2(0, 96, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7g0yx"]
 atlas = ExtResource("2_a3d8c")
@@ -119,6 +124,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"attack_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ythyg")
+}],
+"loop": 1,
+"name": &"death",
 "speed": 5.0
 }, {
 "frames": [{
@@ -415,7 +428,7 @@ push_strength = 300.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1816619100]
 sprite_frames = SubResource("SpriteFrames_fc23s")
-animation = &"attack_down"
+animation = &"death"
 autoplay = "move_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528927755]
@@ -502,8 +515,13 @@ one_shot = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=733098739]
 libraries/ = SubResource("AnimationLibrary_0u5uq")
 
+[node name="DeathTimer" type="Timer" parent="." unique_id=2038430361]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="body_entered" from="InteractArea2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="InteractArea2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="HitBoxArea2D" to="." method="_on_hit_box_area_2d_body_entered"]
 [connection signal="body_entered" from="Sword/SwordArea2D" to="." method="_on_sword_area_2d_body_entered"]
 [connection signal="timeout" from="AttackDurationTimer" to="." method="_on_attack_duration_timer_timeout"]
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]
