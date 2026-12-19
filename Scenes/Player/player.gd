@@ -101,6 +101,7 @@ func attack() -> void:
 	match player_animation:
 		"move_left":
 			animated_sprite_2d.play("attack_left")
+			animation_player.play("attack_left")
 		"move_right":
 			animated_sprite_2d.play("attack_right")
 			animation_player.play("attack_right")
@@ -109,6 +110,7 @@ func attack() -> void:
 			animation_player.play("attack_up")
 		"move_down":
 			animated_sprite_2d.play("attack_down")
+			animation_player.play("attack_down")
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
